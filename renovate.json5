@@ -9,6 +9,9 @@
     ':semanticCommits',
     'schedule:earlyMondays'
   ],
+  // Everything merges by itself once every check is green, majors included.
+  automerge: true,
+  platformAutomerge: false,
 
   // Hook revisions in .pre-commit-config.yaml
   'pre-commit': {
@@ -55,13 +58,6 @@
       matchManagers: ['npm'],
       matchUpdateTypes: ['minor', 'patch'],
       groupName: 'npm dependencies (non-major)'
-    },
-    {
-      description: 'Actions digest/non-major bumps are low risk behind the check workflow.',
-      matchManagers: ['github-actions'],
-      matchUpdateTypes: ['minor', 'patch', 'pin', 'digest'],
-      automerge: true,
-      platformAutomerge: true
     }
   ],
 

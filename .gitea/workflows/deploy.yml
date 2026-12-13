@@ -1,6 +1,7 @@
-# Gitea Actions — lint and build the site on every branch and PR, deploy on release tags.
-# prettier, eslint, svelte-check and the static build are the sanity check; the full
-# gate (`npm run check`) runs on GitHub. Deployment runs ONLY when a v* tag (e.g.
+# Gitea Actions — build and deploy the site on release tags.
+# This is a mirror: branches and pull requests are checked on GitHub
+# (.github/workflows/check.yml), so nothing is built twice.
+# Deployment runs ONLY when a v* tag (e.g.
 # v0.1.0, always tagged on main) is pushed. The deploy job is imported from
 # johnny/build and receives the built site as an artifact - it never sees this
 # repo's source.
@@ -15,15 +16,13 @@ name: Check and deploy
 
 on:
   push:
-    branches: ['**']
     tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
-# Cancel superseded branch/PR builds; never cancel a tag deploy
+# Never cancel a deploy halfway
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -40,7 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           # no npm cache: this job builds what tags deploy
@@ -48,9 +47,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Lint and typecheck
-        run: npm run lint
 
       - name: Build site
         run: npm run build

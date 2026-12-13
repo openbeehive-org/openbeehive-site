@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated dependencies (SvelteKit 3.4, Svelte 5.59, Vite 8.3.8), and the site
+  is built with Node 24.24.0.
+
 ## [0.2.0] - 2026-11-21
 
 ### Added
