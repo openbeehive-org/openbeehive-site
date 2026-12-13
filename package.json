@@ -48,7 +48,10 @@
     "svelte-i18n": {
       "esbuild": "^0.28.0"
     },
-    "minimatch": "^11.0.9"
+    "minimatch": "^11.0.9",
+    "license-checker-rseidelsohn": {
+      "tar": "^8.0.2"
+    }
   },
   "imports": {
     "#lib/*": "./src/lib/*"
